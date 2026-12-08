@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — IC Reader</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+  code { background: #f0f0f0; padding: 0 .3em; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Politique de confidentialité — IC Reader</h1>
+<p><strong>Dernière mise à jour&nbsp;: 2026-12-08</strong></p>
+<p>Éditeur&nbsp;: ProdigyApps. Contact&nbsp;: <strong>support@loopcall.fr</strong>.</p>
+
+<h2>Ce que l'application fait</h2>
+<p>IC Reader lit une carte IC japonaise (ICOCA, Suica, et les autres cartes compatibles FeliCa)
+par NFC, uniquement quand vous approchez la carte et lancez une lecture. Elle enregistre les
+opérations lues dans une base locale, sur votre téléphone.</p>
+
+<h2>Ce que l'application ne fait pas</h2>
+<ul>
+<li><strong>Aucune connexion automatique.</strong> L'application ne déclare pas la permission
+<code>INTERNET</code> et n'ouvre aucune connexion réseau d'elle-même.</li>
+<li><strong>Aucun compte, aucune inscription.</strong></li>
+<li><strong>Aucune télémétrie, aucun analytics, aucun rapport de plantage distant.</strong></li>
+<li><strong>Aucune publicité, aucun traqueur, aucun identifiant publicitaire.</strong></li>
+<li><strong>Aucun accès à vos contacts, votre position, vos photos ou vos fichiers</strong>
+en dehors du fichier que vous choisissez explicitement lors d'un export ou d'un import.</li>
+<li><strong>Aucun achat hors du Play Store.</strong> L'achat optionnel du Pro transite par le
+Google Play Store&nbsp;; l'application elle-même n'ouvre aucune connexion.</li>
+</ul>
+
+<h2>Sorties explicites</h2>
+<p>Des données ne quittent l'application que lorsque vous le demandez&nbsp;:</p>
+<ol>
+<li><strong>Export</strong> JSON ou CSV via le sélecteur de documents Android (SAF)&nbsp;;</li>
+<li><strong>Partage des noms de gares</strong> que vous avez saisis, par courriel, feuille de
+partage Android ou presse-papiers&nbsp;;</li>
+<li><strong>Ouverture volontaire d'un lien externe</strong> dans le navigateur (page de soutien
+Ko-fi)&nbsp;; si aucun navigateur n'est disponible, le lien est copié dans le presse-papiers&nbsp;;</li>
+<li><strong>Captures d'écran</strong>&nbsp;: l'application n'active pas <code>FLAG_SECURE</code>,
+donc vous pouvez capturer un écran sur votre appareil déverrouillé&nbsp;; l'aperçu dans le
+sélecteur d'applications récentes est masqué sur Android 13 et versions ultérieures.</li>
+</ol>
+
+<h2>Achat optionnel du Pro</h2>
+<p>L'achat du Pro (achat unique à vie, sans abonnement) est facturé par le Google Play Store via
+la permission <code>com.android.vending.BILLING</code>. Cette permission permet à l'application
+de dialoguer avec le Google Play Store installé sur l'appareil, sans accès réseau propre&nbsp;:
+<code>INTERNET</code> et <code>ACCESS_NETWORK_STATE</code> restent absentes du manifeste compilé,
+et la transaction est effectuée et conservée par Google Play. L'application ne transmet aucune
+donnée d'achat&nbsp;; elle constate localement que l'achat est actif et le restaure après
+réinstallation via le Play Store.</p>
+
+<h2>Permissions réellement déclarées dans l'APK</h2>
+<ul>
+<li><code>android.permission.NFC</code> — lecture de la carte IC, uniquement quand vous approchez
+la carte&nbsp;;</li>
+<li><code>android.permission.POST_NOTIFICATIONS</code> — affichage du rappel de scan
+optionnel&nbsp;;</li>
+<li><code>com.android.vending.BILLING</code> — achat et restauration du Pro via le Google Play
+Store&nbsp;;</li>
+<li><code>android.permission.WAKE_LOCK</code> et
+<code>android.permission.RECEIVE_BOOT_COMPLETED</code> — réveil <strong>local</strong> du rappel
+(<code>AlarmManager</code>, avec WorkManager en filet) et réarmement après un redémarrage ou un
+changement d'heure de l'appareil&nbsp;;</li>
+<li><code>…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> — permission locale auto-déclarée par
+AndroidX pour ses receivers dynamiques non exportés&nbsp;; elle ne donne accès à aucune donnée.</li>
+</ul>
+<p><strong><code>INTERNET</code> et <code>ACCESS_NETWORK_STATE</code> sont absentes du manifeste
+compilé.</strong> Le manifeste déclare aussi <code>allowBackup="false"</code> et des règles
+d'extraction qui excluent toute sauvegarde cloud ou transfert vers un autre appareil.</p>
+
+<h2>Données stockées, et où</h2>
+<p>Tout reste dans le stockage privé de l'application&nbsp;: les blocs bruts lus sur la carte
+(16 octets par opération), les opérations qui en sont déduites, vos annotations (notes,
+catégories, étiquettes, drapeau «&nbsp;professionnel&nbsp;») et vos corrections de montant, avec
+la valeur d'origine et l'horodatage. Désinstaller l'application supprime ces données.</p>
+
+<h2>Identifiants de carte</h2>
+<p>L'application conserve l'<strong>IDm</strong> de la carte (son numéro de série technique) pour
+distinguer plusieurs cartes entre elles. Cet identifiant reste sur le téléphone, sauf si
+<strong>vous</strong> exportez un fichier&nbsp;: l'export le contient, parce que sans lui une
+restauration ne saurait pas à quelle carte rattacher les opérations.</p>
+
+<h2>Vos droits, en pratique</h2>
+<ul>
+<li><strong>Voir</strong>&nbsp;: tout est affiché dans l'application, y compris ce qui n'est pas
+établi&nbsp;;</li>
+<li><strong>Corriger</strong>&nbsp;: chaque opération peut être annotée et son montant corrigé,
+avec trace&nbsp;;</li>
+<li><strong>Emporter</strong>&nbsp;: export CSV (lisible dans un tableur) et JSON (restauration
+complète)&nbsp;;</li>
+<li><strong>Effacer</strong>&nbsp;: désinstaller l'application, ou effacer ses données depuis
+Android&nbsp;;</li>
+<li><strong>Nous contacter</strong>&nbsp;: <strong>support@loopcall.fr</strong>.</li>
+</ul>
+</body>
+</html>
