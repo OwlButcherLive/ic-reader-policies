@@ -3,4 +3,4 @@
 Privacy policy for the IC Reader Android app.
 
 - Privacy policy: https://owlbutcherlive.github.io/ic-reader-policies/privacy.html
-- Contact: support@loopcall.fr
+- Contact: prodigyapps.dev@gmail.com
